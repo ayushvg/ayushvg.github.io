@@ -1,0 +1,305 @@
+media:
+  input: assets/images
+  output: /assets/images
+content:
+- name: home
+  label: Home
+  type: file
+  path: _data/home.json
+  format: json
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: brand
+    label: Brand
+    type: string
+    required: true
+  - name: greeting
+    label: Greeting
+    type: string
+    required: true
+  - name: portrait
+    label: Portrait
+    type: image
+    required: true
+  - name: role
+    label: Role
+    type: string
+    required: true
+  - name: specialty
+    label: Specialty
+    type: string
+  - name: tagline
+    label: Tagline
+    type: text
+  - name: available
+    label: Show availability badge
+    type: boolean
+  - name: badge
+    label: Availability text
+    type: string
+  - name: cta
+    label: Contact button label
+    type: string
+- name: about
+  label: About
+  type: file
+  path: _data/about.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: bio
+    label: Bio
+    type: rich-text
+    required: true
+  - name: focus
+    label: Core focus areas
+    type: string
+    list: true
+- name: education
+  label: Education
+  type: file
+  path: _data/education.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: schools
+    label: Schools
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: logo
+      label: Logo
+      type: image
+    - name: website
+      label: Website (https://…)
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+    - name: degree
+      label: Degree
+      type: string
+    - name: specialization
+      label: Specialization
+      type: string
+- name: experience
+  label: Experience
+  type: file
+  path: _data/experience.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: positions
+    label: Positions
+    type: object
+    list: true
+    fields:
+    - name: company
+      label: Company
+      type: string
+      required: true
+    - name: year
+      label: Year
+      type: string
+    - name: logo
+      label: Logo
+      type: image
+    - name: role
+      label: Role
+      type: string
+      required: true
+    - name: period
+      label: Dates and location
+      type: string
+    - name: description
+      label: Description
+      type: text
+- name: projects
+  label: Projects
+  type: file
+  path: _data/projects.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: featured
+    label: Featured repositories in order
+    type: string
+    list: true
+    description: Use exact repository names without the owner or URL. Only public
+      repositories can appear.
+  - name: exclude
+    label: Hide repositories
+    type: string
+    list: true
+    description: Use exact repository names without the owner or URL. Only public
+      repositories can appear.
+- name: skills
+  label: Skills
+  type: file
+  path: _data/skills.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: groups
+    label: Groups
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+- name: certificates
+  label: Certifications
+  type: file
+  path: _data/certificates.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: credentials
+    label: Credentials
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: issuer
+      label: Issuer
+      type: string
+    - name: website
+      label: Website (https://…)
+      type: string
+    - name: document
+      label: Public PDF
+      type: file
+      description: Only upload files suitable for public sharing. Hiding a link does
+        not make the file private.
+- name: resume
+  label: Resume
+  type: file
+  path: _data/resume.json
+  format: json
+  fields:
+  - name: label
+    label: Label
+    type: string
+    required: true
+  - name: document
+    label: Public PDF
+    type: file
+    description: Only upload files suitable for public sharing. Hiding a link does
+      not make the file private.
+- name: contact
+  label: Contact
+  type: file
+  path: _data/contact.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: intro
+    label: Intro
+    type: text
+  - name: closing
+    label: Closing
+    type: text
+  - name: invitation
+    label: Invitation
+    type: string
+  - name: email
+    label: Email
+    type: string
+    required: true
+  - name: linkedin
+    label: LinkedIn URL (https://…)
+    type: string
+    required: true
+  - name: github
+    label: GitHub username
+    type: string
+    required: true
+- name: seo
+  label: Search and sharing
+  type: file
+  path: _data/seo.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: description
+    label: Description
+    type: text
+  - name: socialTitle
+    label: Sharing title
+    type: string
+  - name: socialDescription
+    label: Sharing description
+    type: text
+  - name: profile
+    label: Profile summary
+    type: text
+- name: settings
+  label: Section visibility
+  type: file
+  path: _data/settings.json
+  format: json
+  fields:
+  - name: about
+    label: Show about
+    type: boolean
+  - name: education
+    label: Show education
+    type: boolean
+  - name: experience
+    label: Show experience
+    type: boolean
+  - name: projects
+    label: Show projects
+    type: boolean
+  - name: skills
+    label: Show skills
+    type: boolean
+  - name: certificates
+    label: Show certificates
+    type: boolean
+  - name: resume
+    label: Show resume
+    type: boolean
+  - name: contact
+    label: Show contact
+    type: boolean

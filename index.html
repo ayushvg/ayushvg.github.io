@@ -1,56 +1,73 @@
+---
+layout: null
+---
+{% assign home = site.data.home %}
+{% assign about = site.data.about %}
+{% assign education = site.data.education %}
+{% assign experience = site.data.experience %}
+{% assign projects = site.data.projects %}
+{% assign skills = site.data.skills %}
+{% assign certificates = site.data.certificates %}
+{% assign resume = site.data.resume %}
+{% assign contact = site.data.contact %}
+{% assign seo = site.data.seo %}
+{% assign settings = site.data.settings %}
+{% assign github = 'https://github.com/' | append: contact.github %}
+{% assign photo = 'https://ayushvg.github.io' | append: home.portrait %}
+{% if settings.about %}{% assign nextSection = 'about' %}
+{% elsif settings.education %}{% assign nextSection = 'education' %}
+{% elsif settings.experience %}{% assign nextSection = 'experience' %}
+{% elsif settings.projects %}{% assign nextSection = 'projects' %}
+{% elsif settings.skills %}{% assign nextSection = 'skills' %}
+{% elsif settings.certificates and certificates.credentials.size > 0 %}{% assign nextSection = 'certificates' %}
+{% elsif settings.contact %}{% assign nextSection = 'contact' %}{% endif %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ayush Vaibhav Gond — Electronics &amp; Railway Engineering</title>
-  <meta name="description" content="Meet Ayush Vaibhav Gond, an ECE undergraduate at Gati Shakti Vishwavidyalaya interested in railway signalling, embedded systems, power electronics and industrial automation.">
+  <title>{{ seo.title | escape }}</title>
+  <meta name="description" content="{{ seo.description | escape }}">
   <link rel="canonical" href="https://ayushvg.github.io/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:url" content="https://ayushvg.github.io/">
-  <meta property="og:image" content="https://ayushvg.github.io/portrait.webp">
-  <meta property="og:image:alt" content="Ayush Vaibhav Gond">
+  <meta property="og:image" content="{{ photo | escape }}">
+  <meta property="og:image:alt" content="{{ home.name | escape }}">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://ayushvg.github.io/",
-  "name": "Ayush Vaibhav Gond — Electronics & Railway Engineering",
+  "name": {{ seo.title | jsonify | replace: '<', '\u003c' }},
   "mainEntity": {
     "@type": "Person",
     "@id": "https://ayushvg.github.io/#ayush",
-    "name": "Ayush Vaibhav Gond",
-    "alternateName": "ayush_vg",
+    "name": {{ home.name | jsonify | replace: '<', '\u003c' }},
+    "alternateName": {{ home.brand | jsonify | replace: '<', '\u003c' }},
     "url": "https://ayushvg.github.io/",
-    "image": "https://ayushvg.github.io/portrait.webp",
-    "description": "Electronics and Communication Engineering undergraduate specializing in Rail Engineering at Gati Shakti Vishwavidyalaya.",
+    "image": {{ photo | jsonify | replace: '<', '\u003c' }},
+    "description": {{ seo.profile | jsonify | replace: '<', '\u003c' }},
+    {% if education.schools.first.degree != blank and education.schools.first.degree %}
     "affiliation": {
       "@type": "CollegeOrUniversity",
-      "name": "Gati Shakti Vishwavidyalaya",
-      "url": "https://gsv.ac.in/"
+      "name": {{ education.schools.first.name | split: ',' | first | jsonify | replace: '<', '\u003c' }},
+      "url": {{ education.schools.first.website | jsonify | replace: '<', '\u003c' }}
     },
-    "sameAs": [
-      "https://github.com/ayushvg",
-      "https://linkedin.com/in/ayush-vaibhav-gond"
-    ],
-    "knowsAbout": [
-      "Railway signalling",
-      "Embedded systems",
-      "Industrial automation",
-      "Power electronics"
-    ]
+    {% endif %}
+    "sameAs": [{{ github | jsonify | replace: '<', '\u003c' }}, {{ contact.linkedin | jsonify | replace: '<', '\u003c' }}],
+    "knowsAbout": {{ about.focus | jsonify | replace: '<', '\u003c' }}
   }
 }</script>
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Ayush Vaibhav Gond | Electronics &amp; Railway Engineering">
-  <meta property="og:description" content="Explore my experience in industry, railway systems and electronics.">
+  <meta property="og:title" content="{{ seo.socialTitle | escape }}">
+  <meta property="og:description" content="{{ seo.socialDescription | escape }}">
   <meta name="theme-color" content="#faf8f3">
   <link rel="icon" href="assets/images/avg.svg">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/gsap.min.js"></script>
   <script defer src="js/ScrollTrigger.min.js"></script>
   <script defer src="js/main.js"></script>
-  <script defer src="js/projects.js"></script>
+  {% if settings.projects %}<script defer src="js/projects.js"></script>{% endif %}
   <script defer src="js/three.min.js"></script>
   <script defer src="js/railway-yard.js"></script>
 </head>
@@ -110,134 +127,170 @@
 <button id="run" type="button" hidden aria-label="Pause background animation">Ⅱ</button>
 <header>
   <div class="bar wrap">
-    <a href="#home" class="brand">ayush_vg<span>.</span></a>
+    <a href="#home" class="brand">{{ home.brand | escape }}<span>.</span></a>
     <button id="toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
     <nav id="navigation" aria-label="Main navigation">
       <a href="#home" aria-current="location">Home</a>
+{% if settings.about %}
       <a href="#about">About</a>
+{% endif %}
+{% if settings.education %}
       <a href="#education">Education</a>
+{% endif %}
+{% if settings.experience %}
       <a href="#experience">Experience</a>
+{% endif %}
+{% if settings.projects %}
       <a href="#projects">Projects</a>
+{% endif %}
+{% if settings.skills %}
       <a href="#skills">Skills</a>
+{% endif %}
+{% if settings.certificates and certificates.credentials.size > 0 %}
+      <a href="#certificates">Certificates</a>
+{% endif %}
+{% if settings.contact %}
       <a href="#contact">Contact</a>
+{% endif %}
     </nav>
-    <a class="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayushvaibhavgond%40gmail.com" target="_blank" rel="noopener noreferrer" title="Compose in Gmail (opens in a new tab)">Email <span aria-hidden="true">↗</span></a>
+    {% if settings.contact %}<a class="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ contact.email | url_encode }}" target="_blank" rel="noopener noreferrer" title="Compose in Gmail (opens in a new tab)">Email <span aria-hidden="true">↗</span></a>{% else %}<span></span>{% endif %}
   </div>
 </header>
 <nav id="rail" aria-label="Section signals" hidden></nav>
 <main id="main" class="wrap">
   <section id="home" aria-label="Introduction">
     <div class="intro">
-      <span class="availability">Available for new opportunities</span>
-      <h1>Hi, I’m Ayush<br>Vaibhav Gond<span>.</span></h1>
-      <p class="role">Electronics &amp; Communication Engineering <span>·</span> Rail&nbsp;Engineering</p>
-      <p class="tagline">Engineering Intelligent Systems for Industry, Mobility and Automation.</p>
+      {% if home.available %}<span class="availability">{{ home.badge | escape }}</span>{% endif %}
+      <h1>{{ home.greeting | escape }} {{ home.name | escape | replace_first: ' ', '<br>' }}<span>.</span></h1>
+      <p class="role">{{ home.role | escape }}{% if home.specialty and home.specialty != blank %} <span>·</span> {{ home.specialty | escape | replace: ' ', '&nbsp;' }}{% endif %}</p>
+      <p class="tagline">{{ home.tagline | escape }}</p>
       <div class="actions">
-        <a href="#contact">Get in Touch <span aria-hidden="true">↗</span></a>
+        {% if settings.contact %}<a href="#contact">{{ home.cta | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if settings.resume and resume.document and resume.document != blank %}<a href="{{ resume.document | escape }}" download>{{ resume.label | escape }} ↓</a>{% endif %}
       </div>
     </div>
     <div class="portrait">
-      <img src="assets/images/portrait.webp" alt="Ayush Vaibhav Gond" width="1107" height="1421" fetchpriority="high">
+      <img src="{{ home.portrait | escape }}" alt="{{ home.name | escape }}" width="1107" height="1421" fetchpriority="high">
     </div>
     <div class="base">
-      <a href="#about" class="scroll"><span aria-hidden="true">↓</span> Scroll to explore</a>
-      <a href="https://linkedin.com/in/ayush-vaibhav-gond" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
-      <a href="https://github.com/ayushvg" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+      {% if nextSection %}<a href="#{{ nextSection }}" class="scroll"><span aria-hidden="true">↓</span> Scroll to explore</a>{% endif %}
+      <a href="{{ contact.linkedin | escape }}" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+      <a href="{{ github | escape }}" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
     </div>
   </section>
+{% if settings.about %}
   <section id="about" class="spread" aria-labelledby="about-title">
     <div class="marker">About</div>
     <div class="copy">
-      <h2 id="about-title">About Me<span>.</span></h2>
-      <p>Hi, I'm <strong>Ayush Vaibhav Gond</strong>, currently pursuing Electronics and Communication Engineering with a specialization in Rail Engineering at <a href="https://gsv.ac.in/" target="_blank" rel="noopener noreferrer" class="gsv-name"><strong>Gati Shakti Vishwavidyalaya</strong></a>.</p>
-      <p>I've always been curious about how things work, especially the technology behind trains, machines, and everyday systems. That curiosity has led me to explore railway signalling, embedded systems, power electronics, and industrial automation.</p>
-      <p>Through my internships at <strong>Tata Steel, Pune Metro, and Banaras Locomotive Works</strong>, I've had the opportunity to step outside the classroom and see engineering in action.</p>
-      <p>Beyond my technical interests, I enjoy meeting new people, taking on responsibilities, and being part of a team. I also have a growing interest in management and understanding how people, technology, and decision-making come together.</p>
+      <h2 id="about-title">{{ about.title | escape }}<span>.</span></h2>
+      {{ about.bio | markdownify | replace: '<a href=', '<a class="gsv-name" target="_blank" rel="noopener noreferrer" href=' }}
+      {% if about.focus.size > 0 %}
       <h3 class="micro">Core Focus Areas</h3>
-      <p class="focus">Railway Signalling · Embedded Systems · Power Electronics · Industrial Automation</p>
+      <p class="focus">{{ about.focus | join: ' · ' | escape }}</p>
+      {% endif %}
     </div>
   </section>
+{% endif %}
+{% if settings.education %}
   <section id="education" class="spread" aria-labelledby="education-title">
     <div class="marker">Education</div>
     <div class="copy">
-      <h2 id="education-title">Education<span>.</span></h2>
-      <a href="https://gsv.ac.in/" target="_blank" rel="noopener noreferrer" class="institution"><img src="assets/images/gsv.webp" alt="" width="1582" height="2048" loading="lazy"><div><h3>Gati Shakti Vishwavidyalaya, Vadodara</h3>
-      <p>A Central University under the Ministry of Railways, Government of India</p></div></a>
-      <div class="degree">
-        <p><strong>B.Tech. in Electronics &amp; Communication Engineering</strong><br><span class="specialization">Specialization in Rail Engineering</span></p>
-      </div>
-      <a class="school" href="https://shivjyoticonventschool.com/" target="_blank" rel="noopener noreferrer">
-        <span class="shiv-crest"><img src="assets/images/shiv-jyoti.webp" width="339" height="339" loading="lazy" alt=""></span>
-        <div><h3>Shiv Jyoti Convent School</h3><p>Intermediate (Class XII)</p></div>
+      <h2 id="education-title">{{ education.title | escape }}<span>.</span></h2>
+      {% for school in education.schools %}
+      {% assign protocol = school.website | slice: 0, 8 %}
+      <a class="{% if school.degree and school.degree != blank %}institution{% else %}school{% endif %}" {% if protocol == "https://" %}href="{{ school.website | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+        {% if school.logo and school.logo != blank %}
+        {% if school.logo contains 'shiv-jyoti.webp' %}<span class="shiv-crest">{% endif %}
+        <img src="{{ school.logo | escape }}" alt="" loading="lazy">
+        {% if school.logo contains 'shiv-jyoti.webp' %}</span>{% endif %}
+        {% endif %}
+        <div><h3>{{ school.name | escape }}</h3><p>{{ school.description | escape }}</p></div>
       </a>
-      <a class="school" href="https://loyolajsr.com/" target="_blank" rel="noopener noreferrer"><img src="assets/images/loyola.webp" alt="" width="291" height="342" loading="lazy"><div><h3>Loyola School, Jamshedpur</h3><p>Matriculation (Class X)</p></div></a>
+      {% if school.degree and school.degree != blank %}
+      <div class="degree"><p><strong>{{ school.degree | escape }}</strong><br><span class="specialization">{{ school.specialization | escape }}</span></p></div>
+      {% endif %}
+      {% endfor %}
     </div>
   </section>
+{% endif %}
+{% if settings.experience %}
   <section id="experience" class="spread" aria-labelledby="experience-title">
     <div class="marker">Experience</div>
     <div class="copy">
-      <h2 id="experience-title">Industrial Internships<span>.</span></h2>
+      <h2 id="experience-title">{{ experience.title | escape }}<span>.</span></h2>
+      {% for job in experience.positions %}
       <details>
-        <summary><time>2026</time><span>Tata Steel Limited</span><img src="assets/images/tata-steel.webp" alt=""></summary>
-        <div class="position"><strong>Summer Intern</strong><p>May 2026 – June 2026 · Jamshedpur, Jharkhand</p>
-          <p class="exposure">I adjusted the frequency settings on ABB ACS800 and ACS880 drives and measured how the output voltage changed. I also observed how these drives control motors in cranes and material handling systems.</p>
+        <summary><time>{{ job.year | escape }}</time><span>{{ job.company | escape }}</span>{% if job.logo and job.logo != blank %}<img src="{{ job.logo | escape }}" alt="">{% else %}<span></span>{% endif %}</summary>
+        <div class="position"><strong>{{ job.role | escape }}</strong><p>{{ job.period | escape }}</p>
+          <p class="exposure">{{ job.description | escape | newline_to_br }}</p>
         </div>
       </details>
-      <details>
-        <summary><time>2025</time><span>Maharashtra Metro Rail Corporation Limited</span><img src="assets/images/pune-metro.webp" alt="Pune Metro"></summary>
-        <div class="position"><strong>Summer Intern – Signalling Department</strong><p>May 2025 – June 2025 · Pune, Maharashtra</p>
-          <p class="exposure">I studied how Pune Metro uses communication-based train control (CBTC) to maintain safe spacing between trains. I also explored computer-based interlocking and observed axle counters, relays and point machines in the field.</p>
-        </div>
-      </details>
-      <details>
-        <summary><time>2024</time><span>Banaras Locomotive Works</span><img src="assets/images/indian-railways.webp" alt="Indian Railways"></summary>
-        <div class="position"><strong>Summer Intern</strong><p>July 2024 · Varanasi, Uttar Pradesh</p>
-          <p class="exposure">I visited the traction assembly and locomotive testing shops to see how engineers assemble, test and inspect locomotives. I also learned how SCADA systems help monitor electrical equipment.</p>
-        </div>
-      </details>
+      {% endfor %}
     </div>
   </section>
+{% endif %}
+{% if settings.projects %}
   <section id="projects" class="spread" aria-labelledby="projects-title">
     <div class="marker">Projects</div>
     <div class="copy">
-      <h2 id="projects-title">Engineering Projects<span>.</span></h2>
+      <h2 id="projects-title">{{ projects.title | escape }}<span>.</span></h2>
       <div class="repo-bar">
-        <a href="https://github.com/ayushvg?tab=repositories" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg> GitHub · @ayushvg ↗</a>
+        <a href="{{ github | escape }}?tab=repositories" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg> GitHub · @{{ contact.github | escape }} ↗</a>
         <button type="button" id="refresh-projects" hidden>Refresh ↻</button>
       </div>
       <p role="status" id="repo-status"></p>
-      <div id="repo-list"></div>
+      <div id="repo-list" data-owner="{{ contact.github | escape }}"
+        data-featured="{{ projects.featured | jsonify | escape }}"
+        data-exclude="{{ projects.exclude | jsonify | escape }}"></div>
       <button type="button" id="more-projects" hidden>Show more projects ↓</button>
     </div>
   </section>
+{% endif %}
+{% if settings.skills %}
   <section id="skills" class="spread" aria-labelledby="skills-title">
     <div class="marker">Skills</div>
     <div class="copy">
-      <h2 id="skills-title">Skills &amp; Competencies<span>.</span></h2>
+      <h2 id="skills-title">{{ skills.title | escape }}<span>.</span></h2>
       <div class="skills">
-        <article><h3>Railway Technology</h3><p>CBTC, signal interlocking plans, control tables, point machines and axle counters.</p></article>
-        <article><h3>Embedded &amp; Hardware</h3><p>ESP32, Arduino, RFID, digital electronics, sensors and actuators.</p></article>
-        <article><h3>Power Electronics</h3><p>IGBTs, MOSFETs, PWM inverters, control systems and variable frequency drives.</p></article>
-        <article><h3>Engineering Tools</h3><p>MATLAB, Simulink, AutoCAD, Cadence Virtuoso and LTspice.</p></article>
-        <article><h3>Programming &amp; Protocols</h3><p>C, Python, SPI, I²C, HTTP and Wi-Fi.</p></article>
-        <article><h3>Professional Skills</h3><p>Teamwork, communication and adaptability.</p></article>
+        {% for group in skills.groups %}
+        <article><h3>{{ group.name | escape }}</h3><p>{{ group.description | escape }}</p></article>
+        {% endfor %}
       </div>
     </div>
   </section>
+{% endif %}
+{% if settings.certificates and certificates.credentials.size > 0 %}
+  <section id="certificates" class="spread" aria-labelledby="certificates-title">
+    <div class="marker">Certifications</div>
+    <div class="copy">
+      <h2 id="certificates-title">{{ certificates.title | escape }}<span>.</span></h2>
+      {% for item in certificates.credentials %}
+      <article class="repo-entry">
+        <h3>{{ item.name | escape }}</h3><p>{{ item.issuer | escape }}</p>
+        {% assign prefix = item.website | slice: 0, 8 %}
+        {% if prefix == 'https://' %}<a href="{{ item.website | escape }}" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>{% endif %}
+        {% if item.document and item.document != blank %}<a href="{{ item.document | escape }}" target="_blank" rel="noopener noreferrer">View certificate ↗</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% if settings.contact %}
   <section id="contact" class="spread" aria-labelledby="contact-title">
     <div class="marker">Contact</div>
     <div class="copy">
-      <h2 id="contact-title">Thank you<span>.</span></h2>
-      <p>I enjoy meeting new people, exchanging ideas, and exploring opportunities to learn and grow.</p>
-      <p>Sometimes, a simple conversation can lead to something meaningful. <strong>Let's connect.</strong></p>
+      <h2 id="contact-title">{{ contact.title | escape }}<span>.</span></h2>
+      <p>{{ contact.intro | escape }}</p>
+      <p>{{ contact.closing | escape }} <strong>{{ contact.invitation | escape }}</strong></p>
       <div class="direct">
-        <a id="address" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayushvaibhavgond%40gmail.com" target="_blank" rel="noopener noreferrer" title="Compose in Gmail (opens in a new tab)">Email me <span aria-hidden="true">↗</span></a>
+        <a id="address" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ contact.email | url_encode }}" target="_blank" rel="noopener noreferrer" title="Compose in Gmail (opens in a new tab)">Email me <span aria-hidden="true">↗</span></a>
         <button id="copy" aria-live="polite" hidden>Copy email</button>
       </div>
-      <div class="links"><a href="https://linkedin.com/in/ayush-vaibhav-gond">LinkedIn ↗</a><a href="https://github.com/ayushvg">GitHub ↗</a></div>
+      <div class="links"><a href="{{ contact.linkedin | escape }}">LinkedIn ↗</a><a href="{{ github | escape }}">GitHub ↗</a></div>
     </div>
   </section>
+{% endif %}
 </main>
-<footer class="wrap"><small>© ayush_vg</small><a href="#home">Back to top ↑</a></footer>
+<footer class="wrap"><small>© {{ home.brand | escape }}</small><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
