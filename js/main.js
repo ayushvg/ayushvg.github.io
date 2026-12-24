@@ -165,6 +165,7 @@ document.fonts.ready.then(queueSync);
 sync();
 
 const copy = document.getElementById("copy");
+if (copy) {
 copy.hidden = false;
 let timer;
 copy.onclick = async () => {
@@ -180,3 +181,4 @@ copy.onclick = async () => {
   clearTimeout(timer);
   timer = setTimeout(() => (copy.textContent = "Copy email"), 2600);
 };
+}
