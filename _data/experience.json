@@ -1,0 +1,29 @@
+{
+  "title": "Industrial Internships",
+  "positions": [
+    {
+      "company": "Tata Steel Limited",
+      "year": "2026",
+      "logo": "/assets/images/tata-steel.webp",
+      "role": "Summer Intern",
+      "period": "May 2026 – June 2026 · Jamshedpur, Jharkhand",
+      "description": "I adjusted the frequency settings on ABB ACS800 and ACS880 drives and measured how the output voltage changed. I also observed how these drives control motors in cranes and material handling systems."
+    },
+    {
+      "company": "Maharashtra Metro Rail Corporation Limited",
+      "year": "2025",
+      "logo": "/assets/images/pune-metro.webp",
+      "role": "Summer Intern – Signalling Department",
+      "period": "May 2025 – June 2025 · Pune, Maharashtra",
+      "description": "I studied how Pune Metro uses communication-based train control (CBTC) to maintain safe spacing between trains. I also explored computer-based interlocking and observed axle counters, relays and point machines in the field."
+    },
+    {
+      "company": "Banaras Locomotive Works",
+      "year": "2024",
+      "logo": "/assets/images/indian-railways.webp",
+      "role": "Summer Intern",
+      "period": "July 2024 · Varanasi, Uttar Pradesh",
+      "description": "I visited the traction assembly and locomotive testing shops to see how engineers assemble, test and inspect locomotives. I also learned how SCADA systems help monitor electrical equipment."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Education",
+  "schools": [
+    {
+      "name": "Gati Shakti Vishwavidyalaya, Vadodara",
+      "logo": "/assets/images/gsv.webp",
+      "website": "https://gsv.ac.in/",
+      "description": "A Central University under the Ministry of Railways, Government of India",
+      "degree": "B.Tech. in Electronics & Communication Engineering",
+      "specialization": "Specialization in Rail Engineering"
+    },
+    {
+      "name": "Shiv Jyoti Convent School",
+      "logo": "/assets/images/shiv-jyoti.webp",
+      "website": "https://shivjyoticonventschool.com/",
+      "description": "Intermediate (Class XII)",
+      "degree": "",
+      "specialization": ""
+    },
+    {
+      "name": "Loyola School, Jamshedpur",
+      "logo": "/assets/images/loyola.webp",
+      "website": "https://loyolajsr.com/",
+      "description": "Matriculation (Class X)",
+      "degree": "",
+      "specialization": ""
+    }
+  ]
+}

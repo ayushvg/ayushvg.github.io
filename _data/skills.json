@@ -1,0 +1,29 @@
+{
+  "title": "Skills & Competencies",
+  "groups": [
+    {
+      "name": "Railway Technology",
+      "description": "CBTC, signal interlocking plans, control tables, point machines and axle counters."
+    },
+    {
+      "name": "Embedded & Hardware",
+      "description": "ESP32, Arduino, RFID, digital electronics, sensors and actuators."
+    },
+    {
+      "name": "Power Electronics",
+      "description": "IGBTs, MOSFETs, PWM inverters, control systems and variable frequency drives."
+    },
+    {
+      "name": "Engineering Tools",
+      "description": "MATLAB, Simulink, AutoCAD, Cadence Virtuoso and LTspice."
+    },
+    {
+      "name": "Programming & Protocols",
+      "description": "C, Python, SPI, I²C, HTTP and Wi-Fi."
+    },
+    {
+      "name": "Professional Skills",
+      "description": "Teamwork, communication and adaptability."
+    }
+  ]
+}

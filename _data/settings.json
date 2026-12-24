@@ -1,0 +1,10 @@
+{
+  "about": true,
+  "education": true,
+  "experience": true,
+  "projects": true,
+  "skills": true,
+  "certificates": false,
+  "resume": false,
+  "contact": true
+}
